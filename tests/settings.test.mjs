@@ -80,7 +80,7 @@ test("every preferences template independently routes configuration storage requ
 			assert.equal(regex.test(`https://dualsubs.github.io${route}`), false, `${name}: ${route}`);
 		assert.ok(template.includes("https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js"), name);
 		if (/^(?:surge|shadowrocket|loon)/.test(name)) assert.match(line, /requires-body=1/);
-		else if (name.startsWith("quantumultx")) assert.match(line, /url script-echo-response/);
+		else if (name.startsWith("quantumultx")) assert.match(line, /url script-analyze-echo-response/);
 		else if (name.startsWith("stash")) {
 			const section = template.slice(template.indexOf(line)).split("\n    - match:")[0];
 			assert.match(section, /name: PreferencePanes\.API/);
