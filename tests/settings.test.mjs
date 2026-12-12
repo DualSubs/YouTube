@@ -78,14 +78,14 @@ test("every preferences template independently routes configuration storage requ
 				assert.ok(regex.test(`https://dualsubs.github.io/api/${action}${query}`), `${name}: ${action}${query}`);
 		for (const route of ["/api/YouTube", "/api/get/", "/preferences/", "/preferences/api/get"])
 			assert.equal(regex.test(`https://dualsubs.github.io${route}`), false, `${name}: ${route}`);
-		assert.ok(template.includes("https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.1/api.js"), name);
+		assert.ok(template.includes("https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js"), name);
 		if (/^(?:surge|shadowrocket|loon)/.test(name)) assert.match(line, /requires-body=1/);
 		else if (name.startsWith("quantumultx")) assert.match(line, /url script-analyze-echo-response/);
 		else if (name.startsWith("stash")) {
 			const section = template.slice(template.indexOf(line)).split("\n    - match:")[0];
 			assert.match(section, /name: PreferencePanes\.API/);
 			assert.match(section, /require-body: true/);
-			assert.match(template, /PreferencePanes\.API:\n\s+url: https:\/\/github\.com\/NSNanoCat\/PreferencePanes\/releases\/download\/v1\.3\.1\/api\.js/);
+			assert.match(template, /PreferencePanes\.API:\n\s+url: https:\/\/github\.com\/NSNanoCat\/PreferencePanes\/releases\/latest\/download\/api\.js/);
 		} else if (name.startsWith("egern")) {
 			const section = template.slice(template.lastIndexOf("- http_request:", template.indexOf(line))).split("\n- http_")[0];
 			assert.match(section, /body_required: true/);
