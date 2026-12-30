@@ -10,6 +10,10 @@ permissions:
   actions: read
   contents: read
 
+concurrency:
+  group: youtube-dev
+  cancel-in-progress: true
+
 jobs:
   dev:
     uses: ./.github/workflows/dev.yml
@@ -27,8 +31,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GIST_TOKEN }}
         run: |
           node --input-type=module <<'JS'
-          import { readFile, writeFile } from "node:fs/promises";
-          const names = ["request.dev.bundle.js", "response.dev.bundle.js", "DualSubs.YouTube.dev.sgmodule", "DualSubs.YouTube.dev.plugin", "DualSubs.YouTube.dev.snippet", "DualSubs.YouTube.dev.stoverride", "DualSubs.YouTube.dev.yaml", "DualSubs.YouTube.dev.boxjs.json", "DualSubs.YouTube.dev.PreferencePanes.json", "config.dev.bundle.js"];
+          import { readdir, readFile, writeFile } from "node:fs/promises";
+          const names = await readdir("dist");
           const files = Object.fromEntries(await Promise.all(names.map(async name => [name, { content: await readFile(`dist/${name}`, "utf8") }])));
           await writeFile("gist-update.json", JSON.stringify({ description: "🍿️ DualSubs: ▶️ YouTube β", files }));
           JS
