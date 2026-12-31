@@ -4,7 +4,6 @@ export const output = {
 	surge: {
 		path: "./dist/DualSubs.YouTube.sgmodule",
 		transformEgern: {
-			enable: true,
 			path: "./dist/DualSubs.YouTube.yaml"
 		}
 	},
@@ -21,11 +20,7 @@ export const output = {
 			template: "./template/stash.handlebars"
 		}
 	],
-	dts: {
-		isExported: true,
-		path: "./src/types.d.ts"
-	},
-	boxjsSettings: {
+	boxjs: {
 		path: "./template/boxjs.settings.json",
 		scope: "@DualSubs.YouTube.Settings"
 	}
@@ -65,6 +60,7 @@ export const argAutoCC: ArgumentItem = {
 };
 
 export const argPosition: ArgumentItem = {
+	exclude: ["preferences"],
 	key: "Position",
 	name: "[字幕] 主语言（源语言）字幕位置",
 	defaultValue: "Forward",
@@ -77,6 +73,7 @@ export const argPosition: ArgumentItem = {
 };
 
 export const argVendor: ArgumentItem = {
+	exclude: ["preferences"],
 	key: "Vendor",
 	name: "[翻译器] 服务商API",
 	defaultValue: "Google",
@@ -101,7 +98,7 @@ export const argStorage: ArgumentItem = {
 	name: "[储存] 配置类型",
 	defaultValue: "PersistentStore",
 	type: "string",
-	exclude: ["boxjs"],
+	exclude: ["boxjs", "preferences"],
 	options: [
 		{ key: "Argument", label: "插件配置优先" },
 		{ key: "PersistentStore", label: "持久化存储优先" },
@@ -140,4 +137,14 @@ export const panelYouTubeTypesDev: ArgumentItem = {
 
 export const moduleArgs: ArgumentItem[] = [argType, argTypes, argAutoCC, argPosition, argVendor, argShowOnly, argStorage, argLogLevel];
 
-export default defineConfig({ output, args: moduleArgs });
+export const devArgs: ArgumentItem[] = [
+	argType,
+	{ ...argTypes, exclude: ["preferences"] },
+	{ ...panelYouTubeTypesDev, exclude: ["surge", "loon", "boxjs", "dts"] },
+	argAutoCC, argPosition, argVendor, argShowOnly, argStorage, argLogLevel,
+];
+
+export default defineConfig({ output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } }, args: [
+	...moduleArgs.map((field): ArgumentItem => field === argTypes ? { ...field, exclude: ["dts"] } : field),
+	{ ...panelYouTubeTypesDev, exclude: ["surge", "loon", "boxjs", "preferences"] },
+] });

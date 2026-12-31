@@ -29,21 +29,21 @@
 		"build": "npm run clean && npm run build:args && npm run build:scripts",
 		"build:dev": "rollup -c rollup.dev.config.mjs",
 		"build:args": "npm run build:release-args && npm run build:full-args",
-		"build:dev-args": "arguments-builder build -c arguments-builder.dev.config.ts && test -s dist/DualSubs.YouTube.dev.yaml && node scripts/prepare-preference-panes.mjs --dev",
+		"build:dev-args": "arguments-builder build -c arguments-builder.dev.config.ts && test -s dist/DualSubs.YouTube.dev.yaml",
 		"dts": "arguments-builder dts -c arguments-builder.full.config.ts",
 		"test": "node --test tests/*.test.mjs",
 		"clean": "node --input-type=module -e 'import { rm } from \"node:fs/promises\"; await rm(\"dist\", { recursive: true, force: true });'",
 		"dev": "BUILD_VERSION=dev.$(git rev-parse --short HEAD) sh -c 'npm run clean && npm run build:dev-args && npm run build:dev'",
 		"build:scripts": "rollup -c",
 		"build:release-args": "arguments-builder build -c arguments-builder.release.config.ts && test -s dist/DualSubs.YouTube.yaml",
-		"build:full-args": "arguments-builder boxjs -c arguments-builder.full.config.ts && node scripts/prepare-preference-panes.mjs",
+		"build:full-args": "arguments-builder boxjs -c arguments-builder.full.config.ts",
 		"check:args": "tsc --noEmit --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022 --allowImportingTsExtensions arguments-builder.*.config.ts"
 	},
 	"browserslist": [
 		"iOS >= 15"
 	],
 	"devDependencies": {
-		"@nsnanocat/arguments-builder": "^1.8.6",
+		"@nsnanocat/arguments-builder": "2.0.1",
 		"@protobuf-ts/plugin": "^2.11.1",
 		"rollup": "4.63.1",
 		"@rollup/plugin-node-resolve": "16.0.3",

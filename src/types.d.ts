@@ -14,19 +14,6 @@ export interface Settings {
      */
     Type?: 'Official' | 'Translate';
     /**
-     * [歌词] 启用类型
-     *
-     * 请选择要添加的歌词选项，如果为多选，则会自动决定提供的歌词类型。
-     *
-     * @remarks
-     *
-     * Possible values:
-     * - `'Translate'` - 翻译歌词（翻译器）
-     *
-     * @defaultValue ["Translate"]
-     */
-    Types?: ('Translate')[];
-    /**
      * [字幕] 自动显示
      *
      * 是否总是自动开启字幕显示。
@@ -103,4 +90,18 @@ export interface Settings {
      * @defaultValue "WARN"
      */
     LogLevel?: 'OFF' | 'ERROR' | 'WARN' | 'INFO' | 'DEBUG' | 'ALL';
+    /**
+     * [歌词] 启用类型
+     *
+     * 请选择要添加的歌词选项，如果为多选，则会自动决定提供的歌词类型。
+     *
+     * @remarks
+     *
+     * Possible values:
+     * - `'Translate'` - 翻译歌词（翻译器）
+     * - `'External'` - 外部歌词（外部源）
+     *
+     * @defaultValue ["Translate","External"]
+     */
+    Types?: ('Translate' | 'External')[];
 }
