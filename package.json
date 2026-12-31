@@ -28,15 +28,14 @@
 	"scripts": {
 		"build": "npm run clean && npm run build:args && npm run build:scripts",
 		"build:dev": "rollup -c rollup.dev.config.mjs",
-		"build:args": "npm run build:release-args && npm run build:full-args",
+		"build:args": "npm run build:release-args",
 		"build:dev-args": "arguments-builder build -c arguments-builder.dev.config.ts && test -s dist/DualSubs.YouTube.dev.yaml",
-		"dts": "arguments-builder dts -c arguments-builder.full.config.ts",
+		"dts": "arguments-builder dts -c arguments-builder.dev.config.ts",
 		"test": "node --test tests/*.test.mjs",
 		"clean": "node --input-type=module -e 'import { rm } from \"node:fs/promises\"; await rm(\"dist\", { recursive: true, force: true });'",
 		"dev": "BUILD_VERSION=dev.$(git rev-parse --short HEAD) sh -c 'npm run clean && npm run build:dev-args && npm run build:dev'",
 		"build:scripts": "rollup -c",
 		"build:release-args": "arguments-builder build -c arguments-builder.release.config.ts && test -s dist/DualSubs.YouTube.yaml",
-		"build:full-args": "arguments-builder boxjs -c arguments-builder.full.config.ts",
 		"check:args": "tsc --noEmit --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022 --allowImportingTsExtensions arguments-builder.*.config.ts"
 	},
 	"browserslist": [

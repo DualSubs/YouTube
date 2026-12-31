@@ -1,30 +1,4 @@
-import { type ArgumentItem, defineConfig } from "@nsnanocat/arguments-builder";
-
-export const output = {
-	surge: {
-		path: "./dist/DualSubs.YouTube.sgmodule",
-		transformEgern: {
-			path: "./dist/DualSubs.YouTube.yaml"
-		}
-	},
-	loon: {
-		path: "./dist/DualSubs.YouTube.plugin"
-	},
-	customItems: [
-		{
-			path: "./dist/DualSubs.YouTube.snippet",
-			template: "./template/quantumultx.handlebars"
-		},
-		{
-			path: "./dist/DualSubs.YouTube.stoverride",
-			template: "./template/stash.handlebars"
-		}
-	],
-	boxjs: {
-		path: "./template/boxjs.settings.json",
-		scope: "@DualSubs.YouTube.Settings"
-	}
-};
+import type { ArgumentItem } from "@nsnanocat/arguments-builder";
 
 export const argType: ArgumentItem = {
 	key: "Type",
@@ -139,12 +113,7 @@ export const moduleArgs: ArgumentItem[] = [argType, argTypes, argAutoCC, argPosi
 
 export const devArgs: ArgumentItem[] = [
 	argType,
-	{ ...argTypes, exclude: ["preferences"] },
-	{ ...panelYouTubeTypesDev, exclude: ["surge", "loon", "boxjs", "dts"] },
+	{ ...argTypes, exclude: ["preferences", "dts"] },
+	{ ...panelYouTubeTypesDev, exclude: ["surge", "loon", "boxjs"] },
 	argAutoCC, argPosition, argVendor, argShowOnly, argStorage, argLogLevel,
 ];
-
-export default defineConfig({ output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } }, args: [
-	...moduleArgs.map((field): ArgumentItem => field === argTypes ? { ...field, exclude: ["dts"] } : field),
-	{ ...panelYouTubeTypesDev, exclude: ["surge", "loon", "boxjs", "preferences"] },
-] });

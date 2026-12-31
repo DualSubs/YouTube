@@ -1,5 +1,6 @@
 # 🍿️ DualSubs: ▶ YouTube
 
+开发版 Loon 订阅已改用 [DualSubs.YouTube.dev.lpx](https://gist.githubusercontent.com/VirgilClyne/069cf057ee7b3d82b35e2dcb59ed481e/raw/DualSubs.YouTube.dev.lpx)。原 `.dev.plugin` 用户请重新订阅。
 
 ## 本地设置
 

@@ -1,8 +1,8 @@
 {
 	"id": "DualSubs.YouTube",
-	"name": "🍿️ DualSubs: ▶️ YouTube (Music)",
+	"name": "🍿️ DualSubs: ▶️ YouTube",
 	"descs_html": [
-		"请参照<a href=\"https://DualSubs.github.io/guide/youtube\">▶️ YouTube (Music)</a>的使用说明进行配置",
+		"请参照<a href=\"https://DualSubs.github.io/guide/youtube\">▶️ YouTube</a>的使用说明进行配置",
 		"填写完成后别忘点击此页面底端右下角的\"保存\"。"
 	],
 	"keys": [

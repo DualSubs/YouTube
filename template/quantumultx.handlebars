@@ -6,27 +6,27 @@
 #!icon = {{@package 'icon'}}
 #!category = {{@package 'organizationName'}}
 #!date = {{now "yyyy-MM-dd HH:mm:ss"}}
-#!version = {{@package 'version'}}
+#!version = {{version}}
 
 #[rewrite_local]
 ^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ url script-analyze-echo-response https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
-^https:\/\/dualsubs\.github\.io\/api\/YouTube(?:\?.*)?$ url echo-response application/json\r\nX-PreferencePanes-Version: {{@package 'version'}} echo-response https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/DualSubs.YouTube.PreferencePanes.json
+^https:\/\/dualsubs\.github\.io\/api\/YouTube(?:\?.*)?$ url echo-response application/json\r\nX-PreferencePanes-Version: {{version}} echo-response https://github.com/DualSubs/YouTube/releases/download/v{{version}}/DualSubs.YouTube.PreferencePanes.json
 ^https?:\/\/([\w-]+)\.googlevideo\.com\/initplayback(\?.*oad=.+)$ url reject-dict
 
 #[Script]
 # YouTube
 # 🍿️ DualSubs.YouTube.Player.request.json
-^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/request.bundle.js
+^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{version}}/request.bundle.js
 # 🍿️ DualSubs.YouTube.Player.response.json
-^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$ url script-response-body https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/response.bundle.js
+^https?:\/\/(www|m|tv)\.youtube\.com\/youtubei\/v1\/player(\?.+)?$ url script-response-body https://github.com/DualSubs/YouTube/releases/download/v{{version}}/response.bundle.js
 # 🍿️ DualSubs.YouTube.Player.request.proto
-^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/request.bundle.js
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{version}}/request.bundle.js
 # 🍿️ DualSubs.YouTube.Player.response.proto
-^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$ url script-response-body https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/response.bundle.js
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/player(\?.+)?$ url script-response-body https://github.com/DualSubs/YouTube/releases/download/v{{version}}/response.bundle.js
 # 🍿️ DualSubs.YouTube.GetWatch.response.proto
-^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch(\?.+)?$ url script-response-body https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/response.bundle.js
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/get_watch(\?.+)?$ url script-response-body https://github.com/DualSubs/YouTube/releases/download/v{{version}}/response.bundle.js
 # 🍿️ DualSubs.YouTube.TimedText.request
-^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext url script-request-header https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/request.bundle.js
+^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext url script-request-header https://github.com/DualSubs/YouTube/releases/download/v{{version}}/request.bundle.js
 # 🍿️ DualSubs.YouTube.Composite.TimedText.response
 ^https?:\/\/(www|m)\.youtube\.com\/api\/timedtext\?(.*)subtype=(Official|External) url script-response-body https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js
 # 🍿️ DualSubs.YouTube.Translate.TimedText.response
@@ -34,9 +34,9 @@
 
 # YouTube Music
 # 🍿️ DualSubs.YouTubeMusic.Browse.request.json
-^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/request.bundle.js
+^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{version}}/request.bundle.js
 # 🍿️ DualSubs.YouTube.Browse.request.proto
-^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/request.bundle.js
+^https?:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/browse(\?.+)?$ url script-request-body https://github.com/DualSubs/YouTube/releases/download/v{{version}}/request.bundle.js
 # 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.json
 ^https?:\/\/music\.youtube\.com\/youtubei\/v1\/browse\?(.*)subtype=Translate url script-response-body https://github.com/DualSubs/Universal/releases/latest/download/Translate.response.bundle.js
 # 🍿️ DualSubs.YouTubeMusic.Translate.Lyrics.response.proto

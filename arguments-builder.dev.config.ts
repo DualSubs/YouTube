@@ -1,10 +1,11 @@
-import metadata from "./template/boxjs.panel.dev.json" with { type: "json" };
+import metadata from "./template/boxjs.panel.json" with { type: "json" };
 import { defineConfig } from "@nsnanocat/arguments-builder";
 import { devArgs } from "./arguments-builder.full.config.ts";
 
 export default defineConfig({
 	output: {
-		preferencePanes: [{ path: "./dist/DualSubs.YouTube.dev.PreferencePanes.json", scope: "@DualSubs.YouTube.Settings", app: { ...metadata, id: "DualSubs.YouTube" } }],
+		dts: { isExported: true, path: "./src/types.d.ts" },
+		preferencePanes: [{ path: "./dist/DualSubs.YouTube.PreferencePanes.json", scope: "@DualSubs.YouTube.Settings", app: metadata }],
 		surge: {
 			path: "./dist/DualSubs.YouTube.dev.sgmodule",
 			template: "./template/surge.dev.handlebars",
@@ -13,7 +14,7 @@ export default defineConfig({
 			}
 		},
 		loon: {
-			path: "./dist/DualSubs.YouTube.dev.plugin",
+			path: "./dist/DualSubs.YouTube.dev.lpx",
 			template: "./template/loon.dev.handlebars"
 		},
 		customItems: [
@@ -26,10 +27,6 @@ export default defineConfig({
 				template: "./template/stash.dev.handlebars"
 			}
 		],
-		boxjs: {
-			path: "./dist/DualSubs.YouTube.dev.boxjs.json",
-			scope: "@DualSubs.YouTube.Settings"
-		}
 	},
 	args: devArgs,
 });

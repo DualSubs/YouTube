@@ -12,7 +12,7 @@ homepage: "{{@package 'homepage'}}"
 icon: "{{@package 'icon'}}"
 category: "{{@package 'organizationName'}}"
 date: "{{now "yyyy-MM-dd HH:mm:ss"}}"
-version: "{{@package 'version'}}"
+version: "{{version}}"
 
 http:
   mitm:
@@ -108,13 +108,13 @@ script-providers:
     url: https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js
     interval: 86400
   📺 DualSubs.YouTube.Config:
-    url: https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/config.bundle.js
+    url: https://github.com/DualSubs/YouTube/releases/download/v{{version}}/config.bundle.js
     interval: 86400
   🍿️ DualSubs.YouTube.request:
-    url: https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/request.bundle.js
+    url: https://github.com/DualSubs/YouTube/releases/download/v{{version}}/request.bundle.js
     interval: 86400
   🍿️ DualSubs.YouTube.response:
-    url: https://github.com/DualSubs/YouTube/releases/download/v{{@package 'version'}}/response.bundle.js
+    url: https://github.com/DualSubs/YouTube/releases/download/v{{version}}/response.bundle.js
     interval: 86400
   🍿️ DualSubs.YouTube.Composite.TimedText.response:
     url: https://github.com/DualSubs/Universal/releases/latest/download/Composite.Subtitles.response.bundle.js
